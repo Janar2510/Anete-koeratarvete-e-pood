@@ -12,10 +12,13 @@ function buildSrcSet(
 interface HeroPictureProps {
   media: HeroMedia;
   sizes: string;
+  /** First-slide art: hint the browser to fetch it ahead of everything else (LCP). */
+  priority?: boolean;
 }
 
 /** Renders the slide image exactly like the source: <picture> (avif, webp, jpg) or a plain <img>. */
-export function HeroPicture({ media, sizes }: HeroPictureProps) {
+export function HeroPicture({ media, sizes, priority }: HeroPictureProps) {
+  const fetchPriority = priority ? "high" : undefined;
   if (media.kind === "image") {
     return (
       <img
@@ -24,6 +27,7 @@ export function HeroPicture({ media, sizes }: HeroPictureProps) {
         alt={media.alt}
         draggable={false}
         loading={media.loading}
+        fetchPriority={fetchPriority}
       />
     );
   }
@@ -46,6 +50,7 @@ export function HeroPicture({ media, sizes }: HeroPictureProps) {
         sizes={sizes}
         draggable={false}
         loading={media.loading}
+        fetchPriority={fetchPriority}
         alt={media.alt}
       />
     </picture>

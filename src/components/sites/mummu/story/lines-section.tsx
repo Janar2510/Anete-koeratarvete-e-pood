@@ -264,7 +264,7 @@ export function LinesSection() {
     });
 
     // Tablet / mobile: no scrubbed entrance (the source plays it to the end and kills it),
-    // rows fade in on enter and images get a parallax.
+    // each row plays the directional slide-in once on enter and images get a parallax.
     mm.add("(max-width: 1024px)", () => {
       const rows = gsap.utils.toArray<HTMLElement>(
         linesGrid.querySelectorAll(".lines-grid__row"),
@@ -272,13 +272,20 @@ export function LinesSection() {
       gsap.set(imageInners, { scale: 1.3 });
 
       rows.forEach((row) => {
+        // Same directional slide-in as desktop: the inner span slides out of its
+        // overflow-hidden .lines-oh mask. The panel open/close tweens use the same props.
         const texts = gsap.utils.toArray<HTMLElement>(
-          row.querySelectorAll(".lines-grid__text"),
+          row.querySelectorAll(".lines-oh > span"),
         );
         const slots = gsap.utils.toArray<HTMLElement>(
           row.querySelectorAll(".lines-slot"),
         );
-        gsap.set(texts, { opacity: 0, y: 20 });
+        gsap.set(texts, {
+          xPercent: (_: number, target: HTMLElement) =>
+            hiddenXPercent(target),
+          yPercent: (_: number, target: HTMLElement) =>
+            hiddenYPercent(target),
+        });
         gsap.set(slots, { opacity: 0, y: 20 });
         const tl = gsap.timeline({
           scrollTrigger: {
@@ -300,7 +307,13 @@ export function LinesSection() {
         );
         tl.to(
           texts,
-          { opacity: 1, y: 0, duration: 1.2, ease: "power2.out", stagger: 0.1 },
+          {
+            xPercent: 0,
+            yPercent: 0,
+            duration: 1.2,
+            ease: "power2.out",
+            stagger: 0.1,
+          },
           0.35,
         );
       });

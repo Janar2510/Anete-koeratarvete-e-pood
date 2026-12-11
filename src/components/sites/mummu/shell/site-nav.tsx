@@ -327,22 +327,38 @@ export function SiteNav({
     return () => cleanups.forEach((fn) => fn());
   }, []);
 
-  // Nav gets `is-scrolled` once the page scrolls down past 100px.
+  // Nav gets `is-scrolled` past 100px. At <=1024px it also hides while scrolling down (menu closed)
+  // and the burger turns dark together with the frosted bar.
   useEffect(() => {
     const navEl = navRef.current;
+    const burgerEl = burgerRef.current;
     if (!navEl) return;
+    const mq = window.matchMedia("(max-width: 1024px)");
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
-        start: 100,
+        start: 0,
+        end: "max",
         onUpdate: (self) => {
-          if (self.direction === 1 && self.scroll() > 100) navEl.classList.add("is-scrolled");
-          else if (self.scroll() < 100) navEl.classList.remove("is-scrolled");
+          const y = self.scroll();
+          const scrolled = y > 100;
+          const compact = mq.matches;
+          navEl.classList.toggle("is-scrolled", scrolled);
+          burgerEl?.classList.toggle("nav--dark", compact && (scrolled || navEl.classList.contains("is-on-footer")));
+          const menuOpen = burgerEl?.classList.contains("is-open") ?? false;
+          if (compact && !menuOpen && y > 120 && self.direction === 1) {
+            navEl.classList.add("dett-nav--hidden");
+            burgerEl?.classList.add("dett-nav--hidden");
+          } else if (!compact || menuOpen || y <= 120 || self.direction === -1) {
+            navEl.classList.remove("dett-nav--hidden");
+            burgerEl?.classList.remove("dett-nav--hidden");
+          }
         },
       });
     });
     return () => {
       ctx.revert();
-      navEl.classList.remove("is-scrolled");
+      navEl.classList.remove("is-scrolled", "dett-nav--hidden");
+      burgerEl?.classList.remove("dett-nav--hidden");
     };
   }, []);
 

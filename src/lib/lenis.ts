@@ -18,7 +18,8 @@ export function initLenis(): Lenis {
     easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     orientation: "vertical",
     gestureOrientation: "vertical",
-    smoothWheel: true,
+    smoothWheel:
+      typeof window === "undefined" || !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     wheelMultiplier: 0.9,
     touchMultiplier: 2,
   });

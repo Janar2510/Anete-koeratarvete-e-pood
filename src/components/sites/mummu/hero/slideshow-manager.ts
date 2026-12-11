@@ -13,8 +13,14 @@ const ANIMATION = {
 const wrapIndex = (index: number, length: number): number =>
   ((index % length) + length) % length;
 
-const isPortraitViewport = (): boolean =>
+export const isPortraitViewport = (): boolean =>
   window.innerHeight > window.innerWidth * 1.2;
+
+const AUTOPLAY_MS = 5;
+
+/** Touch-first devices (phones, tablets) never get the scroll-jacked desktop driver. */
+const hasFinePointer = (): boolean =>
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 interface SlideState {
   currentIndex: number;
@@ -66,16 +72,24 @@ export class SlideshowManager {
   private unsubscribeScroll: (() => void) | null = null;
   private reengageCall: gsap.core.Tween | null = null;
   private destroyed = false;
+  private autoplayCall: gsap.core.Tween | null = null;
+  /** Portrait or touch-first: swipe + autoplay driver, page scroll is never locked. */
+  private readonly touchDriver: boolean;
+  private counterNum: HTMLElement | null = null;
+  private initialCounterText = "01";
 
-  constructor(hero: HTMLElement, container: HTMLElement) {
+  constructor(hero: HTMLElement, container: HTMLElement, portrait: boolean) {
     this.hero = hero;
     this.container = container;
+    this.touchDriver = portrait || !hasFinePointer();
   }
 
   /** DOM-only setup (everything except the lenis scroll lock). */
   init(): void {
     this.setupSlideElements();
     this.initializeSlideStates();
+    this.counterNum = this.hero.querySelector<HTMLElement>(".hero-mobile__num");
+    this.initialCounterText = this.counterNum?.textContent ?? "01";
     this.setupInteraction();
   }
 
@@ -148,6 +162,9 @@ export class SlideshowManager {
       onComplete: () => {
         this.state.currentIndex = nextIndex;
         this.state.isAnimating = false;
+        if (this.counterNum) {
+          this.counterNum.textContent = String(nextIndex + 1).padStart(2, "0");
+        }
       },
     });
     const tl = this.tl;
@@ -331,9 +348,18 @@ export class SlideshowManager {
   }
 
   private setupInteraction(): void {
-    if (isPortraitViewport()) {
+    if (this.touchDriver) {
       this.isReleased = true;
-      gsap.set(this.hero, { pointerEvents: "none" });
+      this.hero.setAttribute("data-hero-input", "touch");
+      this.observer = Observer.create({
+        target: this.container,
+        type: "touch,pointer",
+        lockAxis: true,
+        tolerance: 30,
+        onLeft: () => this.step(1),
+        onRight: () => this.step(-1),
+      });
+      this.startAutoplay();
       return;
     }
     this.observer = Observer.create({
@@ -358,11 +384,39 @@ export class SlideshowManager {
     });
   }
 
+  private step(direction: number): void {
+    if (this.destroyed || this.state.isAnimating) return;
+    const next = wrapIndex(
+      this.state.currentIndex + direction,
+      this.state.totalSlides,
+    );
+    this.goToSlide(next, direction);
+    this.startAutoplay();
+  }
+
+  /** Self-restarting auto advance for the touch driver (off for reduced motion). */
+  private startAutoplay(): void {
+    this.autoplayCall?.kill();
+    this.autoplayCall = null;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const tick = (): void => {
+      if (this.destroyed) return;
+      if (!document.hidden && this.hero.getBoundingClientRect().bottom > 0) {
+        this.goToSlide(
+          wrapIndex(this.state.currentIndex + 1, this.state.totalSlides),
+          1,
+        );
+      }
+      this.autoplayCall = gsap.delayedCall(AUTOPLAY_MS, tick);
+    };
+    this.autoplayCall = gsap.delayedCall(AUTOPLAY_MS, tick);
+  }
+
   /** Lenis may become available after the hero mounts; attach as soon as it exists. */
   attachLenis(lenis: Lenis): void {
     if (this.destroyed || this.lenis) return;
     this.lenis = lenis;
-    if (isPortraitViewport()) return;
+    if (this.touchDriver) return;
     if (window.scrollY > 10) {
       this.isReleased = true;
       this.canReengage = true;
@@ -407,6 +461,8 @@ export class SlideshowManager {
     this.tl = null;
     this.reengageCall?.kill();
     this.reengageCall = null;
+    this.autoplayCall?.kill();
+    this.autoplayCall = null;
     this.observer?.kill();
     this.observer = null;
     this.unsubscribeScroll?.();
@@ -437,6 +493,8 @@ export class SlideshowManager {
     [...el.slidesLeftHeading, ...el.slidesRightHeading].forEach((split) => {
       split.revert();
     });
+    this.hero.removeAttribute("data-hero-input");
+    if (this.counterNum) this.counterNum.textContent = this.initialCounterText;
 
     if (this.lenisStopped) this.lenis?.start();
     this.lenisStopped = false;

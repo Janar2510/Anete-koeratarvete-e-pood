@@ -214,14 +214,15 @@ export function LineaStory() {
     <section id="linea-story" ref={sectionRef}>
       <div className="linea-story__inner">
         <h2 className="linea-story__type" data-linea>
-          {headline.line1}
+          {headline.line1}{" "}
           <br />
-          {headline.line2}
+          {headline.line2}{" "}
           <br />
           <span className="linea-story__expand">
             <span className="linea-story__text-before">
               {headline.expandBefore}
             </span>
+            {" "}
             <span className="linea-story__pill">
               <span
                 className="linea-story__pill-inner"
@@ -231,7 +232,7 @@ export function LineaStory() {
             <span className="linea-story__text-after linea-story__anim">
               {headline.expandAfter}
             </span>
-          </span>
+          </span>{" "}
           <br />
           {headline.line4}
         </h2>

@@ -13,6 +13,7 @@
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100svh;
 }
 #lines-section .lines-grid {
   display: flex;
@@ -234,6 +235,9 @@
   text-align: center;
 }
 @media (max-width: 768px) {
+  #lines-section {
+    padding-top: 6vh;
+  }
   #lines-section .lines-grid {
     font-size: clamp(1.6rem, 6.5vw, 2.5rem);
     gap: 15vw;

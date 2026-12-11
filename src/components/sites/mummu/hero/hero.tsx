@@ -41,16 +41,17 @@ interface SideProps {
   side: HeroSide;
   sizes: string;
   position: "left" | "right";
+  priority?: boolean;
 }
 
-function HeroSlideSide({ side, sizes, position }: SideProps) {
+function HeroSlideSide({ side, sizes, position, priority }: SideProps) {
   return (
     <div
       className={`slide_${position}-wrap`}
       data-slideshow={`slide-${position}-wrap`}
     >
       <div className="slide_image-wrap">
-        <HeroPicture media={side.media} sizes={sizes} />
+        <HeroPicture media={side.media} sizes={sizes} priority={priority} />
       </div>
       <div className={side.inverse ? "slide_content inverse" : "slide_content"}>
         <div className="slide_content-heading-wrap">
@@ -118,6 +119,7 @@ export function Hero({ content = heroContent }: HeroProps) {
               side={slide.right}
               sizes={imageSizes}
               position="right"
+              priority={i === 0}
             />
           ))}
         </div>
@@ -128,6 +130,7 @@ export function Hero({ content = heroContent }: HeroProps) {
               side={slide.left}
               sizes={imageSizes}
               position="left"
+              priority={i === 0}
             />
           ))}
         </div>
@@ -165,7 +168,6 @@ export function Hero({ content = heroContent }: HeroProps) {
 
       {/* Mobile hero UI (portrait) */}
       <div className="hero-mobile-ui">
-        <div className="hero-mobile__bg-layers" />
         <div className="hero-mobile__counter">
           <span className="hero-mobile__num">{mobile.counterInitial}</span> /{" "}
           {mobile.counterTotal}
@@ -178,27 +180,6 @@ export function Hero({ content = heroContent }: HeroProps) {
               strokeWidth="1"
             />
           </svg>
-        </div>
-        <div className="hero-mobile__cards-wrap">
-          <div className="hero-mobile__cards-track">
-            {slides.map((slide, i) => (
-              <div className="hero-mobile__card" data-slide-index={i} key={i}>
-                <div className="hero-mobile__card-info">
-                  <h3>
-                    {slide.mobileHeading[0]}
-                    <br />
-                    {slide.mobileHeading[1]}
-                  </h3>
-                  <Link className="hero-mobile__card-cta" href={slide.cta.href}>
-                    {slide.cta.label}
-                  </Link>
-                </div>
-                <div className="hero-mobile__card-thumb">
-                  <HeroVideoEl video={slide.video} />
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
         <div className="hero-mobile__scrolldown">{mobile.scrollDown}</div>
       </div>

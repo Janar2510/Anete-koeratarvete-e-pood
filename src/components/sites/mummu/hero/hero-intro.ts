@@ -51,20 +51,31 @@ export function setupHeroIntro(hero: HTMLElement): () => void {
 
   window.addEventListener("preloader-done", runIntro);
 
-  // The preloader removes #preloader before dispatching; if it is already gone
-  // (event fired before we subscribed) or never shows, run the intro anyway.
-  const startedAt = performance.now();
-  const poll = window.setInterval(() => {
-    const elapsed = performance.now() - startedAt;
-    const preloaderGone = !document.getElementById("preloader");
-    if (
-      (preloaderGone && elapsed >= MIN_FALLBACK_MS) ||
-      elapsed >= MAX_FALLBACK_MS
-    ) {
-      window.clearInterval(poll);
-      runIntro();
-    }
-  }, POLL_MS);
+  // The preloader only hides itself (display: none) before announcing, so the
+  // "done" flag / hidden state are the signals that the event already fired
+  // (e.g. the hero was rebuilt after a rotate/resize).
+  const preloaderFinished = (): boolean => {
+    if (window.__preloaderDone === true) return true;
+    const preloader = document.getElementById("preloader");
+    return !preloader || getComputedStyle(preloader).display === "none";
+  };
+
+  let poll = 0;
+  if (window.__preloaderDone === true) {
+    runIntro();
+  } else {
+    const startedAt = performance.now();
+    poll = window.setInterval(() => {
+      const elapsed = performance.now() - startedAt;
+      if (
+        (preloaderFinished() && elapsed >= MIN_FALLBACK_MS) ||
+        elapsed >= MAX_FALLBACK_MS
+      ) {
+        window.clearInterval(poll);
+        runIntro();
+      }
+    }, POLL_MS);
+  }
 
   return () => {
     window.clearInterval(poll);

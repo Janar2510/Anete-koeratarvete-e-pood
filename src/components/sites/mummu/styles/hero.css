@@ -190,21 +190,31 @@
   position: relative;
 }
 
-/* Portrait (mobile) mode: toggled by the .hero--portrait class from the manager */
+/*
+ * Portrait (phone) mode: toggled by .hero--portrait. Same composition as the
+ * desktop hero rotated: top half = right image, bottom half = left image,
+ * video tile on the seam, VAATA under it.
+ */
+.hero--portrait.slideshow-hero {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
 .hero--portrait .right-container {
   right: auto;
   left: 0;
   width: 100vw;
-  height: 50vh;
-  height: 50dvh;
+  height: 50%;
 }
 .hero--portrait .left-container {
   left: 0;
   top: auto;
   bottom: 0;
   width: 100vw;
-  height: 50vh;
-  height: 50dvh;
+  height: 50%;
+}
+.hero--portrait .center-container {
+  height: 100%;
 }
 .hero--portrait .slide_left-wrap,
 .hero--portrait .slide_right-wrap {
@@ -212,11 +222,25 @@
   height: 100%;
 }
 .hero--portrait .slide_center-wrap {
-  width: 35vw;
+  width: min(35vw, 240px);
 }
 .hero--portrait .slide_explore-cta {
-  top: calc(50% + 17.5vw + 0.5rem);
+  top: calc(50% + min(17.5vw, 120px) + 0.5rem);
+  text-shadow: 0 1px 10px rgb(0 0 0 / 0.45);
 }
+.hero--portrait .slide_content-heading {
+  font-size: 8vw;
+  letter-spacing: 0;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 0.25);
+}
+
+/* Swipe driver (portrait or touch-first devices): the page keeps scrolling vertically. */
+.hero--portrait .slideshow,
+.slideshow-hero[data-hero-input="touch"] .slideshow {
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+
 .hero-mobile-ui {
   display: none;
 }
@@ -230,44 +254,9 @@
   z-index: 10;
   pointer-events: none;
 }
-.hero--portrait .hero-mobile-ui > * {
-  pointer-events: auto;
-}
-.hero--portrait .left-container,
-.hero--portrait .right-container,
-.hero--portrait .center-container {
-  display: none !important;
-}
-.hero--portrait .slide_explore-cta {
-  display: none;
-}
-.hero--portrait.slideshow-hero {
-  position: relative;
-  height: 100svh;
-  overflow: hidden;
-}
-.hero-mobile__bg-layers {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 0;
-}
-.hero-mobile__bg-layers img {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 0.5s ease;
-}
 .hero-mobile__counter {
   position: absolute;
-  bottom: 170px;
+  bottom: calc(2.6rem + env(safe-area-inset-bottom));
   right: var(--ui-padding, 2rem);
   color: #fff;
   font-family: var(--font-body, "Tenor Sans", sans-serif);
@@ -276,66 +265,10 @@
   align-items: center;
   gap: 8px;
   z-index: 11;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.55);
 }
 .hero-mobile__counter svg {
   display: block;
-}
-.hero-mobile__cards-wrap {
-  position: absolute;
-  bottom: 40px;
-  left: 0;
-  width: 100%;
-  overflow: visible;
-  z-index: 11;
-  padding-left: var(--ui-padding, 2rem);
-}
-.hero-mobile__cards-track {
-  display: flex;
-  gap: 10px;
-  will-change: transform;
-}
-.hero-mobile__card {
-  flex-shrink: 0;
-  width: 80vw;
-  height: 110px;
-  display: flex;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #ffffff26;
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-}
-.hero-mobile__card-info {
-  flex: 1;
-  padding: 16px;
-  color: #fff;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.hero-mobile__card-info h3 {
-  font-family: var(--font-display, "Tenor Sans", sans-serif);
-  font-size: 1.1rem;
-  font-weight: 400;
-  line-height: 1.25;
-  margin: 0 0 8px;
-}
-.hero-mobile__card-cta {
-  font-family: var(--font-body, "Tenor Sans", sans-serif);
-  font-size: 0.7rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  opacity: 0.8;
-}
-.hero-mobile__card-thumb {
-  width: 38%;
-  flex-shrink: 0;
-}
-.hero-mobile__card-thumb img,
-.hero-mobile__card-thumb video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 .hero-mobile__scrolldown {
   text-align: center;
@@ -345,30 +278,15 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   position: absolute;
-  bottom: 10px;
+  bottom: calc(0.9rem + env(safe-area-inset-bottom));
   width: 100%;
-  opacity: 0.7;
+  opacity: 0.85;
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.55);
 }
 
-@media (max-width: 1024px) {
-  .hero-mobile__card {
-    height: 200px;
-  }
-  .hero-mobile__counter {
-    bottom: 263px;
-  }
-}
 @media (max-width: 768px) {
   .slideshow-hero .slide_content-heading {
     letter-spacing: 0;
     font-size: 8vw;
-  }
-}
-@media (max-width: 430px) {
-  .hero-mobile__card {
-    height: 100px;
-  }
-  .hero-mobile__counter {
-    bottom: 153px;
   }
 }

@@ -1,9 +1,14 @@
 /**
- * Portrait detection + heading swap, ported from the IIFE in the source main.js.
+ * Portrait heading swap, ported from the IIFE in the source main.js.
  * In portrait the hero stacks the left/right containers vertically, so the
  * `.slide_content` blocks (headings) are swapped between left and right wraps.
+ * The mode is decided by the controller (which rebuilds the hero on change),
+ * so this applies it once and returns the undo.
  */
-export function setupPortraitSwap(hero: HTMLElement): () => void {
+export function setupPortraitSwap(
+  hero: HTMLElement,
+  portrait: boolean,
+): () => void {
   let swapped = false;
 
   const swapHeadings = (): void => {
@@ -26,17 +31,10 @@ export function setupPortraitSwap(hero: HTMLElement): () => void {
     swapped = !swapped;
   };
 
-  const checkRatio = (): void => {
-    const isPortrait = window.innerHeight > window.innerWidth * 1.2;
-    hero.classList.toggle("hero--portrait", isPortrait);
-    if ((isPortrait && !swapped) || (!isPortrait && swapped)) swapHeadings();
-  };
-
-  checkRatio();
-  window.addEventListener("resize", checkRatio);
+  hero.classList.toggle("hero--portrait", portrait);
+  if (portrait) swapHeadings();
 
   return () => {
-    window.removeEventListener("resize", checkRatio);
     if (swapped) swapHeadings();
     hero.classList.remove("hero--portrait");
   };

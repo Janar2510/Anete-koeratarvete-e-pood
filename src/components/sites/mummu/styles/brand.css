@@ -9,6 +9,7 @@
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100svh;
   width: 100%;
   display: flex;
   align-items: center;
@@ -58,6 +59,7 @@
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: 100svh;
   perspective: 100vh;
   z-index: 2;
 }
@@ -157,11 +159,13 @@
     bottom: calc(2rem + 86px);
     font-size: 0.7rem;
     padding: 0.65em 1.4em;
+    background: rgb(42 37 32 / 0.28);
   }
 }
 @media (max-width: 768px) {
   #brand .brand__title {
-    font-size: 9vw;
+    font-size: 8vw;
+    gap: 0.4em;
   }
   #brand .brand__images img {
     width: 20vw;

@@ -202,6 +202,7 @@ body {
   background-color: var(--color-bg);
   line-height: 1.6;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 .page-linee {
   background: #a1adb5;
@@ -262,11 +263,13 @@ img {
     display: none !important;
   }
 }
-.page-home,
-.page-home *,
-.page-home *:before,
-.page-home *:after {
-  cursor: none !important;
+@media (pointer: fine) and (min-width: 1025px) {
+  .page-home,
+  .page-home *,
+  .page-home *:before,
+  .page-home *:after {
+    cursor: none !important;
+  }
 }
 
 /* Lenis (source main.css 1474 + lenis.css) */

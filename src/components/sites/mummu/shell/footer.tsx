@@ -24,15 +24,20 @@ export function Footer() {
 
     const navEl = document.querySelector<HTMLElement>(".dett-nav");
     const bottomEl = document.querySelector<HTMLElement>(".dett-hero__bottom");
+    const burgerEl = document.getElementById("dett-burger");
     const cursorEl = document.getElementById("cursor");
 
     const addDark = () => {
       navEl?.classList.add("is-on-footer");
       bottomEl?.classList.add("is-on-footer");
+      burgerEl?.classList.add("nav--dark");
     };
     const removeDark = () => {
       navEl?.classList.remove("is-on-footer");
       bottomEl?.classList.remove("is-on-footer");
+      if (!navEl?.classList.contains("is-scrolled") || !window.matchMedia("(max-width: 1024px)").matches) {
+        burgerEl?.classList.remove("nav--dark");
+      }
     };
 
     const ctx = gsap.context(() => {

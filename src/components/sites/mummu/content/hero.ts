@@ -94,7 +94,7 @@ export const heroContent: HeroContent = {
           widths: WIDTHS,
           fallbackWidth: 1440,
           alt: "Kuldne retriiver linase kaelarihmaga",
-          loading: "lazy",
+          loading: "eager",
         },
         heading: "Linane",
         inverse: true,
