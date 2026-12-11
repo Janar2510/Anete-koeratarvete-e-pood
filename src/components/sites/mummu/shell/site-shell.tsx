@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CartSync } from "./cart-sync";
 import { Cursor } from "./cursor";
 import { Footer } from "./footer";
 import { Preloader } from "./preloader";
@@ -17,6 +18,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <Preloader />
       <Cursor />
       <SiteNav />
+      <CartSync />
       <main id="MainContent" role="main">
         {children}
         <Footer />

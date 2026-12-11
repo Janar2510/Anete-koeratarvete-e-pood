@@ -99,7 +99,7 @@ export const heroContent: HeroContent = {
         heading: "Linane",
         inverse: true,
       },
-      cta: { label: "VAATA", href: "/products/linane-kaelarihm" },
+      cta: { label: "VAATA", href: "/tooted/linane-kaelarihm" },
       mobileHeading: ["Kaelarihm", "Linane"],
     },
     {
@@ -132,7 +132,7 @@ export const heroContent: HeroContent = {
         heading: "Puuvillane",
         inverse: false,
       },
-      cta: { label: "VAATA", href: "/products/puuvillane-jalutusrihm" },
+      cta: { label: "VAATA", href: "/tooted/puuvillane-jalutusrihm" },
       mobileHeading: ["Jalutusrihm", "Puuvillane"],
     },
     {
@@ -162,7 +162,7 @@ export const heroContent: HeroContent = {
         heading: "Mugavad",
         inverse: true,
       },
-      cta: { label: "VAATA", href: "/products/polsterdatud-rakmed" },
+      cta: { label: "VAATA", href: "/tooted/polsterdatud-rakmed" },
       mobileHeading: ["Rakmed", "Mugavad"],
     },
   ],

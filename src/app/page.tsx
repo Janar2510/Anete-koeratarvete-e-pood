@@ -4,6 +4,7 @@ import { Brand } from "@/components/sites/mummu/story/brand";
 import { LineaStory } from "@/components/sites/mummu/story/linea-story";
 import { Prodotti } from "@/components/sites/mummu/prodotti/prodotti";
 import { LinesSection } from "@/components/sites/mummu/story/lines-section";
+import { HomeExtras } from "@/components/sites/mummu/pages/home-extras";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
       <LineaStory />
       <Prodotti />
       <LinesSection />
+      <HomeExtras />
     </SiteShell>
   );
 }

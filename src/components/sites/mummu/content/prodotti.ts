@@ -56,7 +56,7 @@ export const prodottiContent: ProdottiContent = {
       label: "Igapäevane valik",
       name: "Linane kaelarihm",
       price: "€24,90",
-      href: "/products/linane-kaelarihm",
+      href: "/tooted/linane-kaelarihm",
       tagline: "Beež linane kaelarihm messingpandlaga",
       description:
         "Pehme linane kaelarihm messingist pandla ja D-rõngaga, mille külge käib rihm või nimesilt. Hele värv ja lihtne kuju sobivad igale karvavärvile.",
@@ -75,7 +75,7 @@ export const prodottiContent: ProdottiContent = {
       label: "Igapäevane valik",
       name: "Puuvillane jalutusrihm",
       price: "€19,90",
-      href: "/products/puuvillane-jalutusrihm",
+      href: "/tooted/puuvillane-jalutusrihm",
       tagline: "Salveiroheline punutud puuvillaköis",
       description:
         "Punutud puuvillaköis messingist karabiiniga. Köis on käes pehme ja salveiroheline toon käib hästi kokku ülejäänud MUMMU värvidega.",
@@ -94,7 +94,7 @@ export const prodottiContent: ProdottiContent = {
       label: "Igapäevane valik",
       name: "Polsterdatud rakmed",
       price: "€34,90",
-      href: "/products/polsterdatud-rakmed",
+      href: "/tooted/polsterdatud-rakmed",
       tagline: "Tolmuroosad rakmed messingdetailidega",
       description:
         "Rakmed on rinna ja kõhu alt polsterdatud ning kinnituvad messingist pandlatega. Koormus jaguneb rinnale, mitte kaelale, mis on abiks koertele, kes kipuvad rihma tõmbama.",

@@ -165,7 +165,7 @@ export const brandContent: BrandContent = {
       alt: "Koer magamas villasel tekil",
     },
   ],
-  cta: { label: "Vaata kogu valikut", href: "/pages/linee" },
+  cta: { label: "Vaata kogu valikut", href: "/tooted" },
 };
 
 export const lineaStoryContent: LineaStoryContent = {
