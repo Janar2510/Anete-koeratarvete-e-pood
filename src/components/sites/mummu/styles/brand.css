@@ -1,0 +1,196 @@
+/* Brand section (#brand). Source: nymphaicosmetics.com main.css lines 1830-1989 + 2668-2700 (max-width: 768px overrides). */
+#brand {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(100deg, #b5ae9c 20%, #cbbaa0 80%);
+  height: 250vh;
+}
+#brand .brand__scene {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#brand .brand__media {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+#brand .brand__media-back {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+#brand .brand__media img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 71px;
+}
+#brand .brand__title {
+  font-family: var(--font-display, "Tenor Sans", sans-serif);
+  font-size: 3vw;
+  font-weight: 400;
+  transform: translateY(-15%);
+  display: flex;
+  gap: 2rem;
+  z-index: 1;
+  color: var(--color-text, #f0ede6);
+  margin: 0;
+}
+#brand .brand__title span {
+  display: inline-block;
+}
+#brand .brand__images {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  perspective: 100vh;
+  z-index: 2;
+}
+#brand .brand__images picture {
+  display: contents;
+}
+#brand .brand__images img {
+  position: absolute;
+  width: 10vw;
+  border-radius: 18px;
+}
+#brand .brand__images > :nth-child(1) img {
+  top: 15vw;
+  left: -3vw;
+}
+#brand .brand__images > :nth-child(2) img {
+  top: 5vw;
+  left: 20vw;
+}
+#brand .brand__images > :nth-child(3) img {
+  top: 8vw;
+  left: 26.5vw;
+}
+#brand .brand__images > :nth-child(4) img {
+  top: 18vw;
+  right: 18vw;
+}
+#brand .brand__images > :nth-child(5) img {
+  top: 5vw;
+  right: 10vw;
+}
+#brand .brand__images > :nth-child(6) img {
+  bottom: 5vw;
+  left: 10vw;
+}
+#brand .brand__images > :nth-child(7) img {
+  bottom: 8vw;
+  left: 22.5vw;
+}
+#brand .brand__images > :nth-child(8) img {
+  bottom: 3vw;
+  left: 45vw;
+}
+#brand .brand__images > :nth-child(9) img {
+  bottom: 5vw;
+  right: 15vw;
+}
+#brand .brand__images > :nth-child(10) img {
+  bottom: 9vw;
+  right: 7vw;
+}
+#brand .brand__cta {
+  position: absolute;
+  bottom: calc(2rem + 86px);
+  left: 50%;
+  transform: translate(-50%);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.75em 1.8em;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 100px;
+  color: #fff;
+  font-family: var(--font-display, "Tenor Sans", sans-serif);
+  font-size: clamp(0.7rem, 0.85vw, 0.9rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  background: #ffffff14;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+#brand .brand__cta:hover {
+  background: #ffffff2e;
+  border-color: #ffffffe6;
+}
+#brand .brand__cta svg {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+  width: 8px;
+  height: 8px;
+  position: relative;
+  top: -2px;
+  left: -3px;
+}
+#brand .brand__cta:hover svg {
+  transform: translate(3px);
+}
+@media (max-width: 768px) {
+  #brand .brand__cta {
+    bottom: calc(2rem + 86px);
+    font-size: 0.7rem;
+    padding: 0.65em 1.4em;
+  }
+}
+@media (max-width: 768px) {
+  #brand .brand__title {
+    font-size: 9vw;
+  }
+  #brand .brand__images img {
+    width: 20vw;
+  }
+  #brand .brand__images > :nth-child(3) img {
+    top: 30vw;
+    left: 30vw;
+  }
+  #brand .brand__images > :nth-child(4) img {
+    right: 15vw;
+    top: 30vw;
+  }
+  #brand .brand__images > :nth-child(5) img {
+    top: 10vw;
+    right: 5vw;
+  }
+  #brand .brand__images > :nth-child(6) img {
+    left: 5vw;
+  }
+  #brand .brand__images > :nth-child(7) img {
+    left: 10vw;
+    bottom: 27.5vw;
+  }
+  #brand .brand__images > :nth-child(8) img {
+    bottom: 10vw;
+    left: 35vw;
+  }
+  #brand .brand__images > :nth-child(10) img {
+    right: 3vw;
+    bottom: 22vw;
+  }
+}

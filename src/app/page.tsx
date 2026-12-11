@@ -1,9 +1,18 @@
+import { SiteShell } from "@/components/sites/mummu/shell/site-shell";
+import { Hero } from "@/components/sites/mummu/hero/hero";
+import { Brand } from "@/components/sites/mummu/story/brand";
+import { LineaStory } from "@/components/sites/mummu/story/linea-story";
+import { Prodotti } from "@/components/sites/mummu/prodotti/prodotti";
+import { LinesSection } from "@/components/sites/mummu/story/lines-section";
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <p className="text-muted-foreground">
-        Clone target not yet built. Run <code className="font-mono text-foreground">/clone-website</code> to start.
-      </p>
-    </main>
+    <SiteShell>
+      <Hero />
+      <Brand />
+      <LineaStory />
+      <Prodotti />
+      <LinesSection />
+    </SiteShell>
   );
 }

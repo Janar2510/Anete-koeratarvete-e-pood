@@ -1,0 +1,556 @@
+/* MUMMU "Prodotti" section: pinned horizontal 3-slide product carousel.
+   Values and BEM class names are ported 1:1 from the source stylesheet (main.pretty.css),
+   in source order (cursor 174-233, overlay 235-247, base 1527-1829, responsive overrides
+   2487-2493, 2620-2745, 2857, 3070-3080, 7277-7440, 8789-8900 incl. 430px block).
+   Dropped on purpose: .spline-3d canvases (3D scene removed), .page-linee variants,
+   dead .prodotti__cta / .prodotti__cta-btn rules (no markup uses them).
+   Needs --ui-padding and --font-display from the shell stylesheet. */
+
+.Cursor--prodotti .Cursor__ring,
+.Cursor--prodotti .Cursor__dot {
+  opacity: 0 !important;
+  transition: opacity 0.2s ease !important;
+}
+#prodotti-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 130px;
+  height: 130px;
+  margin-left: -65px;
+  margin-top: -65px;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transform: scale(0.15);
+  transition:
+    opacity 0.4s ease,
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#prodotti-cursor.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+#prodotti-cursor .prodotti-cursor__arrow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  animation: none;
+  transform-box: unset;
+}
+#prodotti-cursor svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: prodotti-cursor-spin 9s linear infinite;
+  transform-origin: center center;
+  transform-box: fill-box;
+}
+#prodotti-cursor text {
+  font-family:
+    Tenor Sans,
+    sans-serif;
+  font-size: 11px;
+  fill: #ffebcf;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+@keyframes prodotti-cursor-spin {
+  0% {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (min-width: 991px) {
+  #prodotti .prodotti__img-overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    display: block;
+    cursor: none;
+    width: 300px;
+    left: 50%;
+    margin-left: -150px;
+  }
+}
+
+#prodotti-wrap {
+  position: relative;
+  z-index: 10;
+  height: 700vh;
+}
+@media (min-width: 991px) {
+  #prodotti-wrap {
+    height: 900vh;
+  }
+}
+#prodotti {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 100vh;
+  overflow: hidden;
+  background: #e9dfcf;
+  color: #fff;
+  perspective: 800px;
+}
+#prodotti .prodotti__bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  opacity: 0;
+}
+#prodotti .prodotti__bg--1 {
+  background: #a1adb5;
+  opacity: 1;
+}
+#prodotti .prodotti__bg--2,
+#prodotti .prodotti__bg--3 {
+  background: #a1adb5;
+}
+#prodotti .prodotti__bg-static {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 15vw;
+  height: 55vh;
+  border-radius: 1000px;
+  overflow: hidden;
+  z-index: 1;
+}
+#prodotti .prodotti__bg-img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+#prodotti .prodotti__bg-img:first-child {
+  opacity: 1;
+}
+#prodotti .prodotti__track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  display: flex;
+  z-index: 2;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+#prodotti .prodotti__track:active {
+  cursor: grabbing;
+}
+#prodotti .prodotti__slide {
+  width: 100vw;
+  height: 100%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transform-style: preserve-3d;
+}
+#prodotti .prodotti__bottle-img {
+  position: absolute;
+  top: 58%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+  width: 37vw;
+  height: auto;
+  max-height: 85vh;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  z-index: 10;
+  will-change: transform, opacity;
+}
+/* Source hid the bottle <img> on desktop (visibility:hidden) because the Spline canvas replaced it.
+   Here the image is the product, so it only starts transparent until bottle-motion.ts takes over
+   (it fades the image in once the section pins). */
+@media (min-width: 991px) {
+  #prodotti .prodotti__bottle-img {
+    opacity: 0;
+  }
+}
+/* Ground shadow under the centred product. Replaces the source's JS-created
+   ".spline-shadow" div (same size, gradient and blur). Desktop only, like the 3D scene. */
+#prodotti .prodotti__shadow {
+  display: none;
+  position: absolute;
+  top: 58%;
+  left: 50%;
+  width: 220px;
+  height: 60px;
+  margin-top: -30px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.12) 30%,
+    rgba(0, 0, 0, 0.04) 60%,
+    transparent 100%
+  );
+  filter: blur(8px);
+  z-index: 9;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+@media (min-width: 991px) {
+  #prodotti .prodotti__shadow {
+    display: block;
+  }
+}
+#prodotti .prodotti__slide-info {
+  padding-top: 10vh;
+  position: absolute;
+  height: 100%;
+  top: 0%;
+  left: var(--ui-padding);
+  z-index: 3;
+  max-width: 28rem;
+  will-change: opacity;
+}
+#prodotti .prodotti__slide-info .info-testo {
+  position: absolute;
+  bottom: 10vh;
+}
+#prodotti .prodotti__label {
+  display: block;
+  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0rem;
+  font-size: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+#prodotti .prodotti__name {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 4rem);
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+#prodotti .prodotti__price {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  font-weight: 300;
+  color: #fffc;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.8em;
+}
+#prodotti .prodotti__tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.7rem);
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+}
+#prodotti .prodotti__desc {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+#prodotti .prodotti__indicator {
+  position: absolute;
+  top: 6.5rem;
+  right: var(--ui-padding);
+  z-index: 10;
+  font-weight: 100;
+  /* source: 2.85rem, overridden to 1.2rem by ".page-home #prodotti .prodotti__indicator" */
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+}
+#prodotti .prodotti__explore-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffebcf;
+  font-family:
+    Tenor Sans,
+    sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  margin-bottom: 1.5rem;
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
+}
+#prodotti .prodotti__explore-cta:hover {
+  opacity: 0.6;
+}
+#prodotti .prodotti__previews {
+  position: absolute;
+  bottom: 6.5rem;
+  right: var(--ui-padding);
+  z-index: 10;
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-end;
+}
+#prodotti .prodotti__preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.35;
+  cursor: pointer;
+  position: relative;
+  transition:
+    opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+#prodotti .prodotti__preview:hover {
+  opacity: 0.75;
+  transform: translateY(-5px);
+}
+#prodotti .prodotti__preview--active {
+  opacity: 1;
+}
+#prodotti .prodotti__preview--active:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+#prodotti .prodotti__preview-img {
+  width: 72px;
+  height: 90px;
+  background: #ffffff0f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    border-color 0.5s ease,
+    background 0.5s ease,
+    box-shadow 0.5s ease;
+}
+#prodotti .prodotti__preview--active .prodotti__preview-img {
+  border-color: #fff6;
+  background: #ffffff1a;
+  box-shadow: 0 4px 20px #0000001f;
+}
+#prodotti .prodotti__preview:hover .prodotti__preview-img {
+  border-color: #ffffff4d;
+  background: #ffffff12;
+}
+#prodotti .prodotti__preview-img img {
+  width: 75%;
+  height: 75%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.15));
+}
+#prodotti .prodotti__preview-label {
+  font-family: quasimoda, sans-serif;
+  font-size: 0.5rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff73;
+  text-align: center;
+  white-space: nowrap;
+  transition: color 0.4s ease;
+}
+#prodotti .prodotti__preview--active .prodotti__preview-label {
+  color: #ffffffd9;
+}
+#prodotti .prodotti__preview--active:after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translate(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+@media (max-width: 1024px) {
+  #prodotti .prodotti__slide-info {
+    max-width: 24rem;
+  }
+  #prodotti .prodotti__img-overlay {
+    display: none;
+  }
+}
+@media (max-width: 768px) {
+  #prodotti-wrap {
+    height: 200vh;
+  }
+  #prodotti {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+  }
+  #prodotti .prodotti__bg-static {
+    width: 60vw;
+    height: 40vh;
+    border-radius: 120px;
+  }
+  #prodotti .prodotti__bottle-img {
+    width: 26vw;
+    height: auto;
+    max-height: none;
+  }
+  #prodotti .prodotti__slide-info {
+    left: var(--ui-padding);
+    right: var(--ui-padding);
+    bottom: 2rem;
+    max-width: none;
+  }
+  #prodotti .prodotti__name {
+    font-size: 2rem;
+    width: 60%;
+  }
+  #prodotti .prodotti__tagline {
+    display: none;
+  }
+  #prodotti .prodotti__desc {
+    font-size: 0.85rem;
+    max-width: 70%;
+  }
+  #prodotti .prodotti__slide-info .info-testo {
+    bottom: 6vh;
+  }
+}
+@media (min-width: 769px) and (max-width: 820px) {
+  #prodotti-wrap {
+    height: 200vh;
+  }
+  #prodotti {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+  }
+  #prodotti .prodotti__bg-static {
+    width: 60vw;
+    height: 40vh;
+    border-radius: 120px;
+  }
+  #prodotti .prodotti__bottle-img {
+    width: 26vw;
+    height: auto;
+    max-height: none;
+  }
+  #prodotti .prodotti__slide-info {
+    left: var(--ui-padding);
+    right: var(--ui-padding);
+    bottom: 2rem;
+    max-width: none;
+  }
+  #prodotti .prodotti__name {
+    font-size: 2rem;
+    width: 60%;
+  }
+  #prodotti .prodotti__tagline {
+    display: none;
+  }
+  #prodotti .prodotti__desc {
+    font-size: 0.85rem;
+    max-width: 70%;
+  }
+  #prodotti .prodotti__slide-info .info-testo {
+    bottom: 6vh;
+  }
+}
+.prodotti__explore-cta svg {
+  width: 8px;
+  height: 8px;
+  position: relative;
+  top: -3px;
+  left: -5px;
+}
+@media (max-width: 1024px) {
+  #prodotti .prodotti__bg-static {
+    width: 20vw;
+    height: 32vh;
+  }
+}
+@media (max-width: 1366px) {
+  #prodotti .prodotti__tagline {
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+  }
+}
+@media (max-width: 1280px) {
+  #prodotti .prodotti__name {
+    font-size: clamp(3.5rem, 8vw, 3rem);
+  }
+}
+@media (max-width: 1025px) {
+  #prodotti .prodotti__slide-info {
+    max-width: 18rem;
+  }
+  #prodotti .prodotti__name {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+}
+@media (max-width: 430px) {
+  #prodotti .prodotti__desc {
+    display: none;
+  }
+  #prodotti .prodotti__name {
+    width: 100%;
+    font-size: inherit;
+  }
+  #prodotti .prodotti__indicator {
+    top: auto;
+    bottom: 125px;
+  }
+  #prodotti .prodotti__explore-cta {
+    font-size: 1.2rem;
+  }
+  #prodotti .prodotti__price {
+    font-size: clamp(1.4rem, 1.6vw, 1.3rem);
+  }
+  #prodotti .prodotti__bottle-img {
+    width: 42vw;
+  }
+  #prodotti .prodotti__bg-static {
+    width: 35vw;
+    height: 38vh;
+  }
+  #prodotti .prodotti__bg-static {
+    position: absolute;
+    top: 51%;
+  }
+  #prodotti .prodotti__previews {
+    bottom: 5rem;
+    right: 14rem;
+    gap: 0.4rem;
+  }
+  #prodotti .prodotti__preview-img {
+    width: 44px;
+    height: 54px;
+    border-radius: 6px;
+  }
+  #prodotti .prodotti__slide-info .info-testo {
+    bottom: 3vh;
+  }
+  #prodotti .prodotti__previews {
+    display: none;
+  }
+}

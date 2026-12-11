@@ -1,0 +1,188 @@
+/* Linea story section (#linea-story). Source: page-home rules 1990-2114, 1024px block 2498-2552, override 3087-3091 (kept in source order; .page-home prefix dropped). */
+#linea-story {
+  position: relative;
+  z-index: 2;
+  background: #9a8c72;
+  overflow: hidden;
+  padding: var(--space-3xl, 22rem) var(--space-lg, 4rem) var(--space-lg, 4rem);
+}
+.linea-story__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  text-align: center;
+}
+.linea-story__type {
+  font-family: var(--font-display, "Tenor Sans", sans-serif);
+  font-size: clamp(2.5rem, 4.75vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.4;
+  text-transform: none;
+  margin: 0;
+  color: var(--color-text, #f0ede6);
+}
+.linea-story__expand {
+  vertical-align: top;
+  display: inline-grid;
+  grid-template-columns: auto auto auto;
+  align-items: center;
+  gap: 0.15em;
+  justify-content: center;
+}
+.linea-story__type--open .linea-story__expand {
+  grid-template-columns: auto auto auto;
+  gap: 0.5rem;
+}
+.linea-story__pill {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 0%;
+  overflow: hidden;
+  border-radius: 0;
+}
+.linea-story__type--open .linea-story__pill {
+  width: 100%;
+}
+.linea-story__pill-inner {
+  display: block;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  aspect-ratio: 16 / 9;
+  border-radius: 30px;
+}
+.linea-story__type--open .linea-story__pill-inner {
+  width: 600px;
+  max-width: 90vw;
+}
+.linea-story__anim {
+  display: block;
+  white-space: nowrap;
+  align-self: center;
+}
+.linea-story__type--open .linea-story__anim {
+  transform: none;
+}
+.linea-story__text-before {
+  text-align: right;
+  white-space: nowrap;
+  align-self: center;
+}
+.linea-story__copy {
+  max-width: 900px;
+  margin: 100px auto 0;
+  color: #fff;
+  font-family: var(--font-body, "Tenor Sans", sans-serif);
+  font-size: clamp(0.8rem, 1.4vw, 2rem);
+  line-height: 1.4;
+  text-align: left;
+}
+.linea-story__copy p {
+  margin: 0 0 0.8em;
+}
+.linea-story__copy p:last-child {
+  margin-bottom: 0;
+}
+.linea-story__copy .line {
+  overflow: hidden;
+}
+.linea-story__title {
+  margin: 0 auto;
+  font-family: var(--font-display, "Tenor Sans", sans-serif);
+  font-size: clamp(8rem, 35vw, 40rem);
+  font-weight: 400;
+  text-transform: none;
+  text-align: center;
+  line-height: 0.85;
+  color: #ffffff1a;
+  white-space: nowrap;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+  bottom: -220px;
+}
+.linea-story__title .char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+@media (max-width: 768px) {
+  #linea-story {
+    padding-top: var(--space-xl, 8rem);
+  }
+  .linea-story__pill-inner {
+    width: 100vw;
+  }
+  .linea-story__copy {
+    margin-top: 60px;
+  }
+  .linea-story__title {
+    margin-top: 80px;
+  }
+}
+@media (max-width: 1024px) {
+  #linea-story {
+    height: auto;
+    min-height: 100vh;
+    padding: 8rem 10% 1rem;
+  }
+  .linea-story__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .linea-story__type {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0 0.3em;
+    font-size: clamp(1.5rem, 6.5vw, 2.8rem);
+    line-height: 1.5;
+  }
+  .linea-story__type br {
+    display: none;
+  }
+  .linea-story__expand {
+    display: contents;
+  }
+  .linea-story__pill {
+    order: 99;
+    display: flex;
+    justify-content: center;
+    width: 75%;
+    margin-top: 1.5rem;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .linea-story__pill-inner {
+    border-radius: 20px;
+    width: 100%;
+  }
+  .linea-story__copy {
+    margin-top: 2rem;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: left;
+    max-width: 100%;
+    width: 100%;
+  }
+  .linea-story__copy p {
+    margin-bottom: 1.3em;
+  }
+  .linea-story__title {
+    font-size: clamp(5rem, 25vw, 12rem);
+    bottom: -2.5rem;
+    margin-top: 0;
+  }
+}
+.linea-story__copy {
+  max-width: 900px;
+  columns: 1;
+  font-size: clamp(0.85rem, 1.05vw, 1.7rem);
+}
