@@ -1,0 +1,10 @@
+.env
+.env.*
+.impeccable
+docs
+scripts
+public/sites/nymphai/assets
+public/sites/nymphai/files
+.next
+node_modules
+.git

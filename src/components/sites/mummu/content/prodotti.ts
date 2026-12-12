@@ -61,7 +61,7 @@ export const prodottiContent: ProdottiContent = {
       description:
         "Pehme linane kaelarihm messingist pandla ja D-rõngaga, mille külge käib rihm või nimesilt. Hele värv ja lihtne kuju sobivad igale karvavärvile.",
       image: {
-        src: `${FILES}/product-collar.png`,
+        src: `${FILES}/product-collar.webp`,
         alt: "Linane kaelarihm messingpandlaga",
         width: 859,
         height: 392,
@@ -80,7 +80,7 @@ export const prodottiContent: ProdottiContent = {
       description:
         "Punutud puuvillaköis messingist karabiiniga. Köis on käes pehme ja salveiroheline toon käib hästi kokku ülejäänud MUMMU värvidega.",
       image: {
-        src: `${FILES}/product-leash.png`,
+        src: `${FILES}/product-leash.webp`,
         alt: "Puuvillane jalutusrihm",
         width: 750,
         height: 831,
@@ -99,7 +99,7 @@ export const prodottiContent: ProdottiContent = {
       description:
         "Rakmed on rinna ja kõhu alt polsterdatud ning kinnituvad messingist pandlatega. Koormus jaguneb rinnale, mitte kaelale, mis on abiks koertele, kes kipuvad rihma tõmbama.",
       image: {
-        src: `${FILES}/product-harness.png`,
+        src: `${FILES}/product-harness.webp`,
         alt: "Polsterdatud rakmed",
         width: 716,
         height: 628,
